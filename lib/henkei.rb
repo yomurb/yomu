@@ -245,6 +245,7 @@ class Henkei # rubocop:disable Metrics/ClassLength
   def self.tika_command(type, include_ocr: false, encoding: nil)
     [
       java_path,
+      "-Dlog4j2.configurationFile=#{File.join(Henkei::GEM_PATH, 'jar', 'log4j-config.xml')}",
       '-Djava.awt.headless=true',
       '-jar',
       Henkei::JAR_PATH,
